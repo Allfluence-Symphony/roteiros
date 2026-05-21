@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro — Video Introdutorio SINKRA OPS T1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .doc-header {
+    text-align: center;
+    padding: 48px 24px;
+    margin-bottom: 48px;
+    background: #f4f4f8;
+    border-radius: 16px;
+    border: 1px solid #ddd;
+  }
+  .doc-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .doc-header .subtitle {
+    font-size: 1rem;
+    color: #555;
+    font-weight: 400;
+  }
+  .doc-header .meta {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .doc-header .meta span {
+    font-size: 0.8rem;
+    color: #555;
+    background: #e8e8ee;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* BLOCO */
+  .bloco {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .bloco-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #f0f0f5;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .bloco-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #0a0a0f;
+    background: #8b5cf6;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .bloco-num.avatar { background: #3b82f6; }
+  .bloco-num.tela { background: #f59e0b; color: #0a0a0f; }
+  .bloco-num.sim { background: #ef4444; }
+  .bloco-num.cta { background: #10b981; color: #0a0a0f; }
+  .bloco-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+  .bloco-time {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: #666;
+    font-family: 'Inter', monospace;
+    font-weight: 500;
+    background: #e8e8ee;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .bloco-body {
+    padding: 20px;
+  }
+
+  /* TAKE ROW */
+  .take {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    align-items: start;
+  }
+  .take:last-child { border-bottom: none; }
+  .take-time {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7c3aed;
+    font-family: monospace;
+  }
+  .take-type {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-align: center;
+    height: fit-content;
+  }
+  .take-type.avatar { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+  .take-type.tela { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .take-type.sim { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+  .take-type.cta-type { background: #d1fae5; color: #059669; border: 1px solid #6ee7b7; }
+  .take-content { font-size: 0.9rem; color: #333; }
+  .take-content strong { color: #1a1a2e; font-weight: 600; }
+
+  /* FALA */
+  .fala {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #f5f3ff;
+    border-left: 3px solid #7c3aed;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #4a4a6a;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* VISUAL DESC */
+  .visual-desc {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: #777;
+    line-height: 1.5;
+  }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    margin-top: 16px;
+    background: #f8f7fc;
+    border: 1px solid #d4d0e8;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prompt-box-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #ede9f8;
+    border-bottom: 1px solid #d4d0e8;
+  }
+  .prompt-box-header .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7c3aed;
+  }
+  .prompt-box-header .badge {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .badge-avatar { background: #dbeafe; color: #1d4ed8; }
+  .badge-sim { background: #fee2e2; color: #dc2626; }
+  .badge-tela { background: #fef3c7; color: #b45309; }
+  .prompt-box pre {
+    padding: 16px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: #444;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Inter', monospace;
+    overflow-x: auto;
+  }
+
+  /* NOTE */
+  .note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    color: #92400e;
+  }
+
+  /* ASSETS TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  td {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+  }
+  tr:hover td { background: #f9f9fb; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 40px 0;
+  }
+
+  /* TOGGLE BUTTON */
+  .btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7c3aed;
+    background: #ede9f8;
+    border: 1px solid #d4d0e8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-toggle:hover { background: #ddd6f3; }
+  .btn-toggle .arrow { transition: transform 0.2s; display: inline-block; }
+  .btn-toggle.open .arrow { transform: rotate(90deg); }
+
+  /* PT-BR TRANSLATION BOX */
+  .prompt-pt {
+    display: none;
+    margin-top: 8px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prompt-pt.visible { display: block; }
+  .prompt-pt-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #dcfce7;
+    border-bottom: 1px solid #86efac;
+  }
+  .prompt-pt-header .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #16a34a;
+  }
+  .prompt-pt-header .badge-pt {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    background: #bbf7d0;
+    color: #166534;
+  }
+  .prompt-pt pre {
+    padding: 16px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Inter', monospace;
+    overflow-x: auto;
+  }
+
+  /* PRINT */
+  @media print {
+    body { padding: 20px; }
+    .btn-toggle { display: none; }
+    .prompt-pt { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- HEADER                                                        -->
+<!-- ============================================================ -->
+<div class="doc-header">
+  <h1>Roteiro — Video Introdutorio</h1>
+  <div class="subtitle">SINKRA OPS | Turma Fundadora T1</div>
+  <div class="meta">
+    <span>Duracao: 1:20 - 1:40</span>
+    <span>Formato: 9:16 vertical</span>
+    <span>Narradora: Avatar feminina</span>
+    <span>Versao: 1.2</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 1 — ABERTURA                                            -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num tela">TELA</span>
+      <span class="bloco-title">Bloco 1 — Abertura</span>
+      <span class="bloco-time">0:00 - 0:05</span>
+    </div>
+    <div class="bloco-body">
+      <div class="take">
+        <span class="take-time">0:00-0:05</span>
+        <span class="take-type tela">Tela titulo</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Fundo escuro, logo SINKRA OPS surge com animacao sutil. Texto: "SINKRA OPS — Turma 1" + subtitulo "Visao Geral do Programa".
+          <div class="visual-desc">Audio: Sound design (whoosh + tom grave). Sem narracaoo.</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Tela Abertura</span>
+          <span class="badge badge-tela">MOTION GRAPHICS</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+深色背景（#0a0a0f至#1a1a2e渐变）中央出现白色品牌标志"SINKRA OPS"——标志从微小尺寸以平滑缩放动画放大至画面中央，持续约1.5秒。标志下方0.5秒后淡入白色副标题文字"Turma Fundadora T1"。整体画面简洁现代，无多余元素。
+
+风格：极简动态图形。禁3D渲染。禁粒子特效。禁镜头光晕。
+色彩：60:30:10——深色背景/白色文字/品牌紫色(#8b5cf6)微光点缀。
+禁音乐。禁字幕。
+
+5秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+Fundo escuro (gradiente #0a0a0f a #1a1a2e), no centro surge o logotipo branco "SINKRA OPS" — o logo escala suavemente do tamanho minimo ate o centro do quadro, durando ~1.5s. Abaixo do logo, 0.5s depois, fade in do subtitulo branco "Turma Fundadora T1". Visual limpo e moderno, sem elementos extras.
+
+Estilo: motion graphics minimalista. Proibido 3D. Proibido particulas. Proibido lens flare.
+Cores: 60:30:10 — fundo escuro / texto branco / acento roxo da marca (#8b5cf6).
+Proibido musica. Proibido legendas.
+
+5 segundos. 9:16.</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 2 — BOAS-VINDAS + DOR                                   -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num avatar">AVATAR</span>
+      <span class="bloco-title">Bloco 2 — Boas-vindas + Dor</span>
+      <span class="bloco-time">0:05 - 0:20</span>
+    </div>
+    <div class="bloco-body">
+
+      <!-- TAKE 2.1 -->
+      <div class="take">
+        <span class="take-time">0:05-0:12</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Narradora enquadrada em plano medio (medium shot), fundo fornecido como referencia. Expressao acolhedora, olha direto pra camera.
+          <div class="fala">"Seja bem-vinda ao SINKRA OPS. Nas proximas 8 semanas, voce vai transformar a operacao que hoje vive na sua cabeca num sistema que funciona sem voce presente."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar Boas-vindas</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 人物参考图。⚠️严格匹配参考图中的面部特征、发型、肤色和体型。服装和配饰以参考图为准。
+
+@image 2 (Fundo/Cenario) — 背景参考图。⚠️严格匹配参考图中的环境、色调和空间布局。
+
+机位：50mm定焦，中景（medium shot）——从腰部以上构图，双手可见。摄影机严格静止，仅有极细微呼吸式微动。
+背景：⚠️严格匹配 @image 2 ——保持参考图中的环境氛围和色调。灯光柔和均匀。
+动作：
+① @image 1 面对镜头，直视镜头，露出温暖真诚的微笑。
+② 用清晰、自信、温暖的声音（巴西葡萄牙语）说："Seja bem-vinda ao SINKRA OPS. Nas proximas 8 semanas, voce vai transformar a operacao que hoje vive na sua cabeca num sistema que funciona sem voce presente."
+③ 说话时配合自然的头部微动和手势——右手在"8 semanas"时轻抬，在"sistema"时手掌朝下做稳定姿态。
+
+微表演细节：
+- Duchenne微笑——眼角有笑纹，真诚不夸张
+- 说"sem voce presente"时微微抬下巴，语气加重，表达自信
+- 呼吸平稳均匀，双肩放松
+
+风格：8K。超写实。灯光：柔和均匀——禁硬阴影、禁侧面补光。皮肤：毛孔级写实。表演：好莱坞级——自然专业的课程主持人风格。禁漂浮道具。禁身份漂移。禁音乐。禁字幕。连续性：@image 1 的外貌在所有takes中完全一致。
+
+7秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Imagem de referencia do personagem. Seguir rigorosamente as caracteristicas faciais, cabelo, tom de pele e tipo fisico da referencia. Roupa e acessorios conforme a referencia.
+
+@image 2 (Fundo/Cenario) — Imagem de referencia do fundo. Seguir rigorosamente o ambiente, tons e layout espacial da referencia.
+
+Camera: 50mm fixa, plano medio (medium shot) — da cintura pra cima, maos visiveis. Camera estatica, apenas micro-movimento de respiracao.
+Fundo: Seguir rigorosamente @image 2 — manter a atmosfera e tons da referencia. Iluminacao suave e uniforme.
+Acao:
+1. @image 1 olha pra camera, sorriso quente e genuino.
+2. Com voz clara, confiante e acolhedora (portugues brasileiro): "Seja bem-vinda ao SINKRA OPS. Nas proximas 8 semanas, voce vai transformar a operacao que hoje vive na sua cabeca num sistema que funciona sem voce presente."
+3. Gestos naturais durante a fala — mao direita levanta em "8 semanas", palma pra baixo em "sistema" (gesto de estabilidade).
+
+Micro-performance:
+- Sorriso Duchenne — rugas nos cantos dos olhos, genuino sem exagero
+- Em "sem voce presente" levanta levemente o queixo, tom mais firme, transmite confianca
+- Respiracao estavel e uniforme, ombros relaxados
+
+Estilo: 8K. Ultra-realista. Iluminacao suave — proibido sombras duras, proibido luz lateral. Pele: realismo em nivel de poros. Atuacao nivel Hollywood — apresentadora profissional de curso. Proibido objetos flutuantes. Proibido drift de identidade. Proibido musica. Proibido legendas. Continuidade: aparencia de @image 1 identica em todos os takes.
+
+7 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 2.2 -->
+      <div class="take">
+        <span class="take-time">0:12-0:17</span>
+        <span class="take-type sim">Simulacao</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Cena realista IA — empreendedor(a) estressado(a) sentado(a) na frente do computador. Monitor com 5+ abas abertas (planilhas, WhatsApp Web, email). Mao na cabeca, expressao de frustracaoo. Celular na mesa com notificacoes pipocando.
+          <div class="fala">"Hoje voce abre 3 abas pra saber o prazo de um projeto, manda mensagem no WhatsApp pra descobrir quem ta cuidando do cliente..."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Simulacao Dor 1 (Caos Digital)</span>
+          <span class="badge badge-sim">VIDEO SIMULACAO</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+人物描述（无参考图）：30-35岁巴西女性企业主，深棕色卷发扎成凌乱马尾，穿灰色T恤，面容疲惫焦虑。
+
+机位：50mm定焦，中景（medium shot）——人物坐在办公桌前，从胸部以上到桌面可见。摄影机缓慢push-in——5秒内推近约10厘米，速度几乎察觉不到。
+摄影机运动：手持摄影，带有不安的呼吸式漂移——画面有轻微的上下微抖、左右轻摆。禁稳定器。
+背景：小型家庭办公室——桌面杂乱，多个便签纸，咖啡杯。电脑屏幕上可见多个浏览器标签页（模糊但可辨识是电子表格和消息应用）。
+动作：
+① 人物双眼盯着电脑屏幕，一只手放在鼠标上快速点击切换标签页。
+② 桌上手机屏幕亮起——多条消息通知弹出。人物眼神被手机吸引，犹豫地看向手机。
+③ 右手离开鼠标抬至额头——用手指按压太阳穴，闭眼一次深呼吸。
+④ 睁眼，嘴唇收紧，摇头一次。
+
+微表演细节：
+- 眉头持续微皱（corrugator muscle收缩）
+- 第③步闭眼时一次明显的深呼吸——胸腔可见起伏
+- 手指按压太阳穴时颧骨处咬肌收缩
+- 整体表达：不是愤怒，是被淹没的疲惫感
+
+灯光：仅电脑屏幕光+窗户自然光。摄影机在人物阴影侧拍摄。禁补光。
+色彩：60:30:10——冷蓝屏幕光/灰色办公环境/暖黄便签纸点缀。
+风格：8K。超写实。禁3D渲染。皮肤：毛孔级写实——眼下疲劳暗沉可见。禁漂浮道具。禁身份漂移。禁音乐。禁字幕。
+
+5秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+Personagem (sem referencia — gerar por descricao): Mulher brasileira, 30-35 anos, empresaria, cabelo castanho escuro cacheado em rabo de cavalo desarrumado, camiseta cinza, expressao de cansaco e ansiedade.
+
+Camera: 50mm fixa, plano medio — personagem sentada na mesa, do peito ate a mesa visivel. Push-in lento — 10cm em 5s, quase imperceptivel.
+Movimento de camera: handheld com respiracao instavel — micro-tremores verticais e horizontais leves. Proibido estabilizador.
+Fundo: Home office pequeno — mesa bagunçada, post-its, caneca de cafe. Tela do computador com multiplas abas de navegador (borradas mas reconheciveis como planilhas e apps de mensagem).
+Acao:
+1. Personagem olha fixamente pra tela, mao no mouse clicando rapido entre abas.
+2. Celular na mesa acende — varias notificacoes aparecem. Olhar atraido pro celular, hesitacao.
+3. Mao direita sai do mouse e vai ate a testa — dedos pressionam a tempora, olhos fecham, uma respiracao profunda.
+4. Abre os olhos, labios apertados, balanca a cabeca uma vez.
+
+Micro-performance:
+- Sobrancelhas franzidas o tempo todo (musculo corrugador)
+- No passo 3, respiracao profunda visivel — peito sobe e desce
+- Ao pressionar a tempora, musculo masseter contrai
+- Sensacao geral: nao e raiva, e esgotamento
+
+Iluminacao: apenas luz da tela + luz natural da janela. Camera do lado da sombra. Proibido luz de apoio.
+Cores: 60:30:10 — azul frio da tela / cinza do ambiente / amarelo quente dos post-its.
+Estilo: 8K. Ultra-realista. Proibido 3D. Pele realista — olheiras de cansaco visiveis. Proibido objetos flutuantes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+5 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 2.3 -->
+      <div class="take">
+        <span class="take-time">0:17-0:20</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Volta pra narradora. Expressao confiante, leve sorriso. Pausa dramatica antes da frase.
+          <div class="fala">"Isso acaba aqui."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar "Isso acaba aqui"</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 同前——⚠️严格匹配参考图，外貌、服装完全一致。
+@image 2 (Fundo/Cenario) — 同前——⚠️严格匹配背景参考图。
+
+机位：50mm定焦，中景（medium shot）。摄影机静止+极缓慢push-in（3秒内仅推近约5厘米）。
+背景：⚠️匹配 @image 2，散焦。
+动作：
+① @image 1 直视镜头，表情从中性迅速转为坚定自信。
+② 0.5秒停顿（微停顿建立期待感）。
+③ 用坚定、清晰的声音说："Isso acaba aqui."——语速比前段稍慢，声音稍低沉，目光锁定镜头不移开。
+
+微表演细节：
+- 台词前：一次短促鼻吸气，下巴微抬
+- 台词中：眼神坚定不眨眼，嘴角微微上扬但不笑——表达的是确定性
+- 台词后：保持视线锁定镜头0.5秒
+
+风格：8K。超写实。同前。禁身份漂移。禁音乐。禁字幕。
+
+3秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Mesma de antes — seguir rigorosamente a referencia, aparencia e roupa identicas.
+@image 2 (Fundo/Cenario) — Mesmo de antes — seguir rigorosamente o fundo de referencia.
+
+Camera: 50mm fixa, plano medio. Camera estatica + push-in muito lento (5cm em 3s).
+Fundo: Seguir @image 2, desfocado.
+Acao:
+1. @image 1 olha direto pra camera, expressao muda de neutra pra determinada e confiante.
+2. Pausa de 0.5s (micro-pausa pra criar expectativa).
+3. Com voz firme e clara: "Isso acaba aqui." — ritmo mais lento que o trecho anterior, voz levemente mais grave, olhar fixo na camera sem desviar.
+
+Micro-performance:
+- Antes da fala: inspiracao curta pelo nariz, queixo levemente erguido
+- Durante a fala: olhar firme sem piscar, canto da boca levemente pra cima mas sem sorrir — transmite certeza
+- Depois da fala: manter olhar fixo na camera por 0.5s
+
+Estilo: 8K. Ultra-realista. Mesmo de antes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+3 segundos. 9:16.</pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 3 — TRANSICAO                                           -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num tela">TELA</span>
+      <span class="bloco-title">Bloco 3 — Transicao</span>
+      <span class="bloco-time">0:20 - 0:23</span>
+    </div>
+    <div class="bloco-body">
+      <div class="take">
+        <span class="take-time">0:20-0:23</span>
+        <span class="take-type tela">Lettering</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Texto grande: "O que voce vai aprender" com underline animado. Fundo escuro com acento de cor da marca (#8b5cf6).
+          <div class="visual-desc">Audio: Transicao sonora curta (swoosh). Sem narracao.</div>
+        </div>
+      </div>
+
+      <div class="note">Nota: Tela de lettering — produzir em motion graphics (After Effects / Canva) ou gerar como imagem estatica com transicao no editor de video.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 4 — TOPICO 1: FUNDACAO ESTRATEGICA                     -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num">MISTO</span>
+      <span class="bloco-title">Bloco 4 — Fundacao Estrategica</span>
+      <span class="bloco-time">0:23 - 0:40</span>
+    </div>
+    <div class="bloco-body">
+
+      <!-- TAKE 4.1 -->
+      <div class="take">
+        <span class="take-time">0:23-0:28</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Narradora apresentando, gestos didaticos.
+          <div class="fala">"Primeiro, voce vai construir a fundacao estrategica da sua empresa — quatro documentos que alimentam todo o sistema."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar Fundacao</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 同前——⚠️严格匹配参考图。
+@image 2 (Fundo/Cenario) — 同前——⚠️严格匹配背景参考图。
+
+机位：50mm定焦，中景（medium shot）——从腰部以上，双手可见。摄影机静止，极轻微呼吸式微动。
+背景：⚠️匹配 @image 2。
+动作：
+① @image 1 面对镜头，用教学语气说："Primeiro, voce vai construir a fundacao estrategica da sua empresa"——说"fundacao"时右手做搭建手势（手掌朝下向外推）。
+② 继续："quatro documentos que alimentam todo o sistema."——说"quatro"时伸出四根手指展示。
+
+微表演细节：
+- 教学者的自信姿态——双肩打开，身体微微前倾
+- 说"todo o sistema"时目光加深，微微点头一次
+- 手势自然流畅，不夸张
+
+风格：8K。超写实。同前。禁身份漂移。禁音乐。禁字幕。
+
+5秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Mesma — seguir rigorosamente a referencia.
+@image 2 (Fundo/Cenario) — Mesmo — seguir rigorosamente o fundo.
+
+Camera: 50mm fixa, plano medio — da cintura pra cima, maos visiveis. Camera estatica, micro-respiracao.
+Fundo: Seguir @image 2.
+Acao:
+1. @image 1 olha pra camera, tom didatico: "Primeiro, voce vai construir a fundacao estrategica da sua empresa" — em "fundacao" faz gesto de construir (palma pra baixo empurrando pra frente).
+2. Continua: "quatro documentos que alimentam todo o sistema." — em "quatro" mostra 4 dedos.
+
+Micro-performance:
+- Postura confiante de professora — ombros abertos, corpo levemente inclinado pra frente
+- Em "todo o sistema" olhar mais intenso, um aceno leve com a cabeca
+- Gestos fluidos e naturais, sem exagero
+
+Estilo: 8K. Ultra-realista. Mesmo de antes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+5 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 4.2 -->
+      <div class="take">
+        <span class="take-time">0:28-0:34</span>
+        <span class="take-type tela">Lettering</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Lista animada aparecendo um a um com icone e subtitulo breve:
+          <br>1. Company-DNA — a identidade do negocio
+          <br>2. ICP — o cliente ideal
+          <br>3. Produtos e Servicos — o que vende e por quanto
+          <br>4. Offerbook — como convence
+          <div class="fala">"Company-DNA — a identidade do seu negocio. ICP — quem e o seu cliente ideal. Produtos e Servicos — o que voce vende e por quanto. E o Offerbook — como voce convence. Sem isso preenchido, tudo que vem depois fica generico."</div>
+        </div>
+      </div>
+
+      <div class="note">Nota: Tela de lettering animada — 4 itens aparecendo sequencialmente (stagger 0.5s cada). Fundo escuro, texto branco, icones minimalistas ao lado de cada item.</div>
+
+      <!-- TAKE 4.3 -->
+      <div class="take">
+        <span class="take-time">0:34-0:40</span>
+        <span class="take-type sim">Simulacao</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Cena IA — tela de computador com ferramenta de gestao (estilo ClickUp/Notion). Campos vazios, lista caotica sem estrutura, cursor perdido clicando sem direcao.
+          <div class="fala">"Sem fundacao, agentes de IA geram respostas rasas. Processos viram listas de tarefas que ninguem segue."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Simulacao Dor 2 (Sistema Vazio)</span>
+          <span class="badge badge-sim">VIDEO SIMULACAO</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+机位：85mm长焦，F1.4极浅景深，⚠️严格对焦在电脑屏幕上。摄影机微微从左向右dolly——6秒内总位移仅约8厘米，缓慢扫视屏幕内容。
+背景：办公桌环境强烈散焦为模糊色块。
+动作：
+① 屏幕上显示项目管理工具界面——列表视图，多个任务行。⚠️大部分字段为空白或标注"未定义"。任务名称模糊泛化（如"Tarefa 1""Fazer isso""Urgente"）。
+② 可见鼠标光标在屏幕上无方向地移动——在不同任务间犹豫点击，没有明确目标。
+③ 一只手（女性手，从画面下方边缘伸入）的手指在键盘上犹豫地悬停，然后退回。
+
+⚠️屏幕内容规则：界面必须看起来像真实的项目管理软件，但内容混乱——空白字段、无状态标签、无负责人、日期列全空。传达"有工具但没有系统"的感觉。
+
+灯光：仅屏幕光照亮环境。禁补光。
+色彩：60:30:10——冷蓝屏幕光/深灰环境/红色"逾期"标签点缀。
+风格：8K。超写实。禁3D渲染。禁漂浮道具。禁音乐。禁字幕。
+
+6秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+Camera: 85mm tele, F1.4 profundidade de campo rasa, foco rigoroso na tela do computador. Dolly lento da esquerda pra direita — 8cm em 6s, varrendo o conteudo da tela.
+Fundo: Mesa de escritorio fortemente desfocada em blocos de cor.
+Acao:
+1. Tela mostra interface de ferramenta de gestao de projetos — lista de tarefas. A maioria dos campos esta em branco ou marcada como "indefinido". Nomes de tarefas genericos ("Tarefa 1", "Fazer isso", "Urgente").
+2. Cursor do mouse se move sem direcao pela tela — clicando entre tarefas sem objetivo claro.
+3. Uma mao (feminina, entrando pela borda inferior) paira sobre o teclado hesitante, depois recua.
+
+Regra de conteudo da tela: a interface deve parecer software real de gestao, mas com conteudo caotico — campos vazios, sem etiquetas de status, sem responsaveis, coluna de datas toda vazia. Transmitir a sensacao de "tem ferramenta mas nao tem sistema".
+
+Iluminacao: apenas luz da tela ilumina o ambiente. Proibido luz de apoio.
+Cores: 60:30:10 — azul frio da tela / cinza escuro do ambiente / vermelho das etiquetas "atrasado".
+Estilo: 8K. Ultra-realista. Proibido 3D. Proibido objetos flutuantes. Proibido musica. Proibido legendas.
+
+6 segundos. 9:16.</pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 5 — TOPICO 2: ENTIDADE TATICA                           -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num">MISTO</span>
+      <span class="bloco-title">Bloco 5 — Entidade Tatica</span>
+      <span class="bloco-time">0:40 - 0:57</span>
+    </div>
+    <div class="bloco-body">
+
+      <!-- TAKE 5.1 -->
+      <div class="take">
+        <span class="take-time">0:40-0:47</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Narradora, tom didatico, gesticulando enquanto explica.
+          <div class="fala">"Depois, voce vai identificar a entidade tatica do seu negocio — o projeto, o caso, o paciente em tratamento — aquilo que orquestra tudo que voce entrega pro cliente."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar Entidade Tatica</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 同前——⚠️严格匹配参考图。
+@image 2 (Fundo/Cenario) — 同前——⚠️严格匹配背景参考图。
+
+机位：50mm定焦，中景（medium shot）——从腰部以上，双手可见。摄影机静止+极轻微呼吸感。
+背景：⚠️匹配 @image 2。
+动作：
+① @image 1 用教学语气说："Depois, voce vai identificar a entidade tatica do seu negocio"——说"entidade tatica"时双手在胸前画一个方形（定义概念的手势）。
+② 继续："o projeto, o caso, o paciente em tratamento"——每个例子时微微侧头，手做列举手势。
+③ "aquilo que orquestra tudo que voce entrega pro cliente."——说"orquestra"时右手做指挥手势（circular），说"cliente"时手掌朝外指向镜头。
+
+微表演细节：
+- 每个例子（projeto/caso/paciente）有0.3秒的微停顿——创造节奏感
+- 说"orquestra"时眉毛微微上扬，眼神亮起
+- 自然的教学者能量——不是念稿，是在对话
+
+风格：8K。超写实。同前。禁身份漂移。禁音乐。禁字幕。
+
+7秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Mesma — seguir rigorosamente a referencia.
+@image 2 (Fundo/Cenario) — Mesmo — seguir rigorosamente o fundo.
+
+Camera: 50mm fixa, plano medio — da cintura pra cima, maos visiveis. Camera estatica + micro-respiracao.
+Fundo: Seguir @image 2.
+Acao:
+1. @image 1 em tom didatico: "Depois, voce vai identificar a entidade tatica do seu negocio" — em "entidade tatica" faz gesto de enquadrar com as duas maos no peito (definindo conceito).
+2. Continua: "o projeto, o caso, o paciente em tratamento" — leve inclinacao de cabeca a cada exemplo, gesto de listagem.
+3. "aquilo que orquestra tudo que voce entrega pro cliente." — em "orquestra" gesto circular com mao direita (como regente), em "cliente" palma aberta apontando pra camera.
+
+Micro-performance:
+- Micro-pausa de 0.3s entre cada exemplo (projeto/caso/paciente) — cria ritmo
+- Em "orquestra" sobrancelhas sobem levemente, olhar brilha
+- Energia natural de professora — nao esta lendo, esta conversando
+
+Estilo: 8K. Ultra-realista. Mesmo de antes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+7 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 5.2 -->
+      <div class="take">
+        <span class="take-time">0:47-0:52</span>
+        <span class="take-type tela">Lettering</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Diagrama animado — "Entidade Tatica" no centro com 4 setas apontando para: Responsavel | Prazo | Status automatico | Quality Gates.
+          <div class="fala">"Com responsavel claro, prazo definido, status que avanca sozinho e quality gates que impedem o erro."</div>
+        </div>
+      </div>
+
+      <div class="note">Nota: Diagrama minimalista estilo hub-and-spoke. Elementos aparecem sequencialmente conforme a narracao menciona cada um. Fundo escuro, linhas finas brancas, badges coloridas.</div>
+
+      <!-- TAKE 5.3 -->
+      <div class="take">
+        <span class="take-time">0:52-0:57</span>
+        <span class="take-type sim">Simulacao</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Cena IA — reuniao informal de equipe. Dona da empresa em pe apontando pra quadro branco bagunçado. Time sentado ao redor confuso, anotando em cadernos diferentes. Papeis empilhados na mesa.
+          <div class="fala">"Chega de depender da sua memoria pra distribuir trabalho pro time."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Simulacao Dor 3 (Reuniao Caotica)</span>
+          <span class="badge badge-sim">VIDEO SIMULACAO</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+人物描述（无参考图——严格按文字生成）：
+人物A（站立）：30-35岁巴西女性，棕色卷发，穿白色衬衫，站在白板前。
+人物B/C/D（坐着）：3名不同外貌的成年人坐在小会议桌周围，各自拿着不同的笔记方式（笔记本、手机、散页纸）。
+
+⚠️空间布局：人物A站在画面右侧白板前，面朝左侧。人物B/C/D坐在画面左侧和中央，面朝人物A方向。摄影机在人物A对面（画面左侧偏后方），拍摄角度可同时看到人物A和坐着的3人。
+
+机位：35mm广角，中景——同时容纳站立者和坐着的3人。摄影机手持，带有不安的呼吸式漂移。禁稳定器。
+背景：小型会议室——白板上写满潦草文字和箭头（内容模糊），桌上散落纸张和咖啡杯。
+动作：
+① 人物A用手指着白板上不同区域，语速快，表情焦急。
+② 人物B低头在笔记本上写字，抬头时表情困惑——眉头微皱。
+③ 人物C看着手机屏幕，显然在记录但和白板内容不同步。
+④ 人物D双手交叉在胸前，微微摇头。
+
+微表演细节：
+- 人物A：说话时手势急促，指向白板不同位置——传达信息过载
+- 人物B：困惑的slow blink，笔悬停在纸上
+- 4人动作⚠️不同步——错开0.3-0.5秒，传达各自为战
+
+灯光：办公室荧光灯+窗户自然光。禁补光。
+色彩：60:30:10——灰白办公环境/白板蓝色笔迹/红色标记点缀。
+风格：8K。超写实。禁3D渲染。禁漂浮道具。禁身份漂移。禁音乐。禁字幕。
+
+5秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+Personagens (sem referencia — gerar por descricao):
+Pessoa A (em pe): Mulher brasileira, 30-35 anos, cabelo castanho cacheado, camisa branca, em pe diante do quadro branco.
+Pessoas B/C/D (sentadas): 3 adultos com aparencias diferentes sentados ao redor de mesa de reuniao, cada um anotando de forma diferente (caderno, celular, folhas soltas).
+
+Layout espacial: Pessoa A do lado direito no quadro branco, virada pra esquerda. Pessoas B/C/D sentadas do lado esquerdo e centro, viradas pra Pessoa A. Camera no lado oposto da Pessoa A, angulo que mostra todos.
+
+Camera: 35mm grande angular, plano medio — comportando quem esta em pe e os 3 sentados. Handheld com respiracao instavel. Proibido estabilizador.
+Fundo: Sala de reuniao pequena — quadro branco cheio de texto e setas rabiscadas (conteudo borrado), papeis e canecas na mesa.
+Acao:
+1. Pessoa A aponta pra areas diferentes do quadro, falando rapido, expressao ansiosa.
+2. Pessoa B olha pra baixo escrevendo no caderno, ao levantar o olhar fica confusa — sobrancelhas franzidas.
+3. Pessoa C olha pro celular, claramente anotando mas fora de sincronia com o quadro.
+4. Pessoa D bracos cruzados no peito, balanca a cabeca negativamente.
+
+Micro-performance:
+- Pessoa A: gestos apressados, apontando pra lugares diferentes do quadro — transmite sobrecarga
+- Pessoa B: piscar lento confuso, caneta parada no ar
+- 4 pessoas com acoes dessincronizadas — defasagem de 0.3-0.5s entre elas, transmitindo cada um por si
+
+Iluminacao: fluorescente de escritorio + luz natural da janela. Proibido luz de apoio.
+Cores: 60:30:10 — ambiente cinza-branco / escrita azul do quadro / marcacoes vermelhas.
+Estilo: 8K. Ultra-realista. Proibido 3D. Proibido objetos flutuantes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+5 segundos. 9:16.</pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 6 — TOPICO 3: MODELAGEM AO SPAWN                       -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num">MISTO</span>
+      <span class="bloco-title">Bloco 6 — Da Modelagem ao Spawn</span>
+      <span class="bloco-time">0:57 - 1:12</span>
+    </div>
+    <div class="bloco-body">
+
+      <!-- TAKE 6.1 -->
+      <div class="take">
+        <span class="take-time">0:57-1:04</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Narradora com tom de empolgacao controlada, gestos mais amplos.
+          <div class="fala">"Na sequencia, voce modela a entidade operacional — a peca, a consulta, a etapa — e o processo que a governa. E entao ativa o spawn: o sistema gera as tarefas pro time automaticamente."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar Spawn</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 同前——⚠️严格匹配参考图。
+@image 2 (Fundo/Cenario) — 同前——⚠️严格匹配背景参考图。
+
+机位：50mm定焦，中景（medium shot）——从腰部以上，双手可见。摄影机执行极缓慢push-in（7秒内推近约8厘米）——传达递进感。
+背景：⚠️匹配 @image 2。
+动作：
+① @image 1 说："Na sequencia, voce modela a entidade operacional"——双手在胸前做"moldar"手势（仿佛塑造黏土）。
+② "a peca, a consulta, a etapa"——列举手势，每个词微微侧头。
+③ "e o processo que a governa"——右手做流动手势（从左向右滑动，代表流程）。
+④ "E entao ativa o spawn:"——微停顿0.3秒在"spawn"前，声音微微降低创造期待。
+⑤ "o sistema gera as tarefas pro time automaticamente."——说"automaticamente"时双手打开向外推（释放/展开手势），笑容扩大。
+
+微表演细节：
+- 从①到⑤情绪递进——从教学冷静到兴奋
+- 说"spawn"时瞳孔微扩张，眉毛微抬——genuine excitement
+- 说"automaticamente"时Duchenne微笑达到全程最大
+- 最后0.5秒保持笑容+目光锁定镜头
+
+风格：8K。超写实。同前。禁身份漂移。禁音乐。禁字幕。
+
+7秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Mesma — seguir rigorosamente a referencia.
+@image 2 (Fundo/Cenario) — Mesmo — seguir rigorosamente o fundo.
+
+Camera: 50mm fixa, plano medio — da cintura pra cima, maos visiveis. Push-in muito lento (8cm em 7s) — transmite progressao.
+Fundo: Seguir @image 2.
+Acao:
+1. @image 1 diz: "Na sequencia, voce modela a entidade operacional" — maos no peito fazendo gesto de "moldar" (como se moldasse argila).
+2. "a peca, a consulta, a etapa" — gesto de listagem, leve inclinacao de cabeca a cada item.
+3. "e o processo que a governa" — mao direita desliza da esquerda pra direita (gesto de fluxo/processo).
+4. "E entao ativa o spawn:" — micro-pausa de 0.3s antes de "spawn", voz baixa levemente criando expectativa.
+5. "o sistema gera as tarefas pro time automaticamente." — em "automaticamente" maos abrem pra fora (gesto de liberacao/expansao), sorriso se amplia.
+
+Micro-performance:
+- De 1 a 5 emocao progride — de didatico calmo a empolgado
+- Em "spawn" pupilas dilatam levemente, sobrancelhas sobem — entusiasmo genuino
+- Em "automaticamente" sorriso Duchenne atinge o maximo do video
+- Ultimos 0.5s: mantem sorriso + olhar fixo na camera
+
+Estilo: 8K. Ultra-realista. Mesmo de antes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+7 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 6.2 -->
+      <div class="take">
+        <span class="take-time">1:04-1:12</span>
+        <span class="take-type tela">Lettering</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Fluxo animado vertical:
+          <br><strong>ESTRATEGICO</strong> (define) -> <strong>TATICO</strong> (orquestra) -> spawn -> <strong>OPERACIONAL</strong> (executa) -> metricas retroalimentam Estrategico
+          <div class="fala">"Estrategico define. Tatico orquestra. Operacional executa. E as metricas retroalimentam tudo. E um ciclo."</div>
+        </div>
+      </div>
+
+      <div class="note">Nota: Fluxo vertical com setas animadas e pulse effect. Cada nivel aparece conforme a narracao menciona. Ao final, seta curva de "Operacional" volta pro "Estrategico" fechando o ciclo. Cores: roxo (estrategico), azul (tatico), verde (operacional).</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 7 — CTA                                                 -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num cta">CTA</span>
+      <span class="bloco-title">Bloco 7 — Chamada pra Acao</span>
+      <span class="bloco-time">1:12 - 1:25</span>
+    </div>
+    <div class="bloco-body">
+
+      <!-- TAKE 7.1 -->
+      <div class="take">
+        <span class="take-time">1:12-1:20</span>
+        <span class="take-type avatar">Avatar</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Narradora olhando direto pra camera, tom de convite pessoal.
+          <div class="fala">"Sao 8 semanas, missao a missao. Cada uma acumula sobre a anterior. Comece pela fundacao — o resto o sistema constroi com voce."</div>
+        </div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-box-header">
+          <span class="label">Prompt Seedance 2.0 — Avatar CTA</span>
+          <span class="badge badge-avatar">AVATAR NARRADOR</span>
+        </div>
+        <pre>单镜头（one-shot，无剪辑）。
+
+@image 1 (Narradora) — 同前——⚠️严格匹配参考图。
+@image 2 (Fundo/Cenario) — 同前——⚠️严格匹配背景参考图。
+
+机位：50mm定焦，中景（medium shot）——从腰部以上，双手可见。摄影机静止。
+背景：⚠️匹配 @image 2，散焦柔和（F2.0）。
+动作：
+① @image 1 直视镜头，表情变为更亲密、更个人化——像在和一个人对话而不是对群体。
+② 说："Sao 8 semanas, missao a missao."——语速放慢，每个词清晰。
+③ "Cada uma acumula sobre a anterior."——微微点头一次确认。
+④ "Comece pela fundacao"——右手做搭建手势。
+⑤ "o resto o sistema constroi com voce."——说"com voce"时微微前倾5厘米朝镜头方向，微笑温暖。
+
+微表演细节：
+- 整段语速比之前慢10-15%——创造亲密感和重要性
+- 说"com voce"时眼神光（catchlight）最强——真诚连接
+- 最后保持微笑+视线0.5秒
+
+风格：8K。超写实。同前。禁身份漂移。禁音乐。禁字幕。
+
+8秒。9:16。</pre>
+      </div>
+      <button class="btn-toggle" onclick="togglePt(this)"><span class="arrow">&#9654;</span> Ver em Portugues</button>
+      <div class="prompt-pt">
+        <div class="prompt-pt-header">
+          <span class="label">Traducao PT-BR</span>
+          <span class="badge-pt">PORTUGUES</span>
+        </div>
+        <pre>Tomada unica (one-shot, sem corte).
+
+@image 1 (Narradora) — Mesma — seguir rigorosamente a referencia.
+@image 2 (Fundo/Cenario) — Mesmo — seguir rigorosamente o fundo.
+
+Camera: 50mm fixa, plano medio — da cintura pra cima, maos visiveis. Camera estatica.
+Fundo: Seguir @image 2, desfoque suave (F2.0).
+Acao:
+1. @image 1 olha direto pra camera, expressao mais intima e pessoal — como se conversasse com uma pessoa e nao um grupo.
+2. Diz: "Sao 8 semanas, missao a missao." — ritmo mais lento, cada palavra clara.
+3. "Cada uma acumula sobre a anterior." — um aceno leve confirmando.
+4. "Comece pela fundacao" — mao direita faz gesto de construir.
+5. "o resto o sistema constroi com voce." — em "com voce" inclina levemente pra frente (~5cm em direcao a camera), sorriso quente.
+
+Micro-performance:
+- Ritmo 10-15% mais lento que os trechos anteriores — cria intimidade e importancia
+- Em "com voce" brilho nos olhos (catchlight) no maximo — conexao genuina
+- Mantém sorriso + olhar por 0.5s no final
+
+Estilo: 8K. Ultra-realista. Mesmo de antes. Proibido drift de identidade. Proibido musica. Proibido legendas.
+
+8 segundos. 9:16.</pre>
+      </div>
+
+      <!-- TAKE 7.2 -->
+      <div class="take">
+        <span class="take-time">1:20-1:25</span>
+        <span class="take-type cta-type">Tela CTA</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Texto: "Comece a Missao 1" + seta/botao animado. Logo SINKRA OPS abaixo.
+          <div class="fala">"Te vejo na primeira missao."</div>
+        </div>
+      </div>
+
+      <div class="note">Nota: Tela final com CTA claro. Voz da narradora sobre a tela estatica. Botao com pulse animation para chamar atencao.</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BLOCO 8 — ENCERRAMENTO                                        -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="bloco">
+    <div class="bloco-header">
+      <span class="bloco-num tela">TELA</span>
+      <span class="bloco-title">Bloco 8 — Encerramento</span>
+      <span class="bloco-time">1:25 - 1:30</span>
+    </div>
+    <div class="bloco-body">
+      <div class="take">
+        <span class="take-time">1:25-1:30</span>
+        <span class="take-type tela">Tela final</span>
+        <div class="take-content">
+          <strong>Visual:</strong> Logo SINKRA OPS + "Turma Fundadora T1" + marca AllFluence. Fade out pro preto.
+          <div class="visual-desc">Audio: Sound design de fechamento (mesmo tom da abertura). Fade out.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ============================================================ -->
+<!-- RESUMO DE ASSETS                                              -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-label">Producao</div>
+  <h2>Resumo de Assets</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Qtd</th>
+        <th>Descricao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="take-type avatar" style="display:inline-block">Referencia</span></td>
+        <td>2 imagens</td>
+        <td>@image 1 = personagem narradora | @image 2 = fundo/cenario (usadas em todos os takes de avatar)</td>
+      </tr>
+      <tr>
+        <td><span class="take-type avatar" style="display:inline-block">Avatar</span></td>
+        <td>5 takes</td>
+        <td>Boas-vindas, "Isso acaba aqui", Fundacao, Spawn, CTA</td>
+      </tr>
+      <tr>
+        <td><span class="take-type sim" style="display:inline-block">Simulacao</span></td>
+        <td>3 videos</td>
+        <td>Caos digital (5s), Sistema vazio (6s), Reuniao caotica (5s)</td>
+      </tr>
+      <tr>
+        <td><span class="take-type tela" style="display:inline-block">Lettering</span></td>
+        <td>4 telas</td>
+        <td>Abertura, Transicao, 4 Documentos, Fluxo STEM</td>
+      </tr>
+      <tr>
+        <td><span class="take-type cta-type" style="display:inline-block">CTA</span></td>
+        <td>1 tela</td>
+        <td>"Comece a Missao 1" + botao</td>
+      </tr>
+      <tr>
+        <td><span class="take-type tela" style="display:inline-block">Encerramento</span></td>
+        <td>1 tela</td>
+        <td>Logo + Turma Fundadora T1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr>
+
+<!-- ============================================================ -->
+<!-- NOTAS DE PRODUCAO                                             -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="section-label">Notas</div>
+  <h2>Notas de Producao</h2>
+
+  <div class="note" style="margin-bottom:12px">
+    <strong>Avatar:</strong> Todos os prompts usam @image 1 (referencia do personagem narrador) e @image 2 (referencia do fundo/cenario). Anexe as mesmas 2 imagens em todos os takes para garantir consistencia. Plano medio (medium shot) em todos — da cintura pra cima com maos visiveis para gestos didaticos.
+  </div>
+
+  <div class="note" style="margin-bottom:12px">
+    <strong>Simulacoes de Dor:</strong> Sao 3 videos curtos (5-6s cada) gerados por IA. Devem parecer footage real filmado com celular ou camera documental — nao devem parecer producao cinematografica. O objetivo eh que o espectador se identifique com a cena.
+  </div>
+
+  <div class="note" style="margin-bottom:12px">
+    <strong>Telas de Lettering:</strong> Produzir em ferramenta de motion graphics ou como slides animados. Manter paleta escura (#0a0a0f fundo) com texto branco e acentos na cor da marca (#8b5cf6 roxo). Tipografia: Inter ou similar sans-serif.
+  </div>
+
+  <div class="note" style="margin-bottom:12px">
+    <strong>Audio:</strong> A narracao pode ser gravada separadamente (TTS ou voz real) e sincronizada na edicao. Os prompts Seedance dos avatares incluem a fala, mas em producao real a voz pode ser sobreposta no editor.
+  </div>
+
+  <div class="note">
+    <strong>Duracao total estimada:</strong> 1:30. Flexivel entre 1:20 e 1:40 dependendo do ritmo de edicao e duracaoo das transicoes.
+  </div>
+</div>
+
+<div style="text-align:center; padding:40px 0; color:#999; font-size:0.7rem;">
+  SINKRA OPS T1 | Roteiro Video Introdutorio v1.2 | AllFluence 2026
+</div>
+
+</div>
+
+<script>
+function togglePt(btn) {
+  var ptBox = btn.nextElementSibling;
+  var isOpen = ptBox.classList.contains('visible');
+  if (isOpen) {
+    ptBox.classList.remove('visible');
+    btn.classList.remove('open');
+    btn.innerHTML = '<span class="arrow">&#9654;</span> Ver em Portugues';
+  } else {
+    ptBox.classList.add('visible');
+    btn.classList.add('open');
+    btn.innerHTML = '<span class="arrow">&#9654;</span> Ocultar Portugues';
+  }
+}
+</script>
+</body>
+</html>
