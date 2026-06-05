@@ -178,7 +178,8 @@
   <div class="toolbar">
     <input class="search" id="search" type="search" placeholder="Filtrar assets… (ex: malote, ata, caneta)">
     <button onclick="addRow()">+ Novo asset</button>
-    <button class="primary" onclick="exportHtml()">⬇ Exportar HTML atualizado</button>
+    <button class="primary" onclick="exportHtml()">⬇ Exportar HTML</button>
+    <button class="primary" onclick="publishToGitHub(this)">🚀 Publicar no GitHub</button>
   </div>
 
   <table>
@@ -401,13 +402,18 @@
 
   <div class="footer-act">
     <button onclick="addRow()">+ Novo asset</button>
-    <button class="primary" onclick="exportHtml()">⬇ Exportar HTML atualizado</button>
+    <button class="primary" onclick="exportHtml()">⬇ Exportar HTML</button>
+    <button class="primary" onclick="publishToGitHub(this)">🚀 Publicar no GitHub</button>
   </div>
 
   <p class="hint">
-    💾 <b>Como funciona:</b> as edições (textos, imagens, links) ficam salvas automaticamente neste navegador (localStorage).
-    Para publicar no GitHub, clique em <b>Exportar HTML atualizado</b> — baixa este mesmo arquivo já com tudo embutido
-    (imagens em base64) — e faça o commit por cima do anterior.<br>
+    💾 <b>Como funciona:</b> as edições (textos, imagens, links, observações) ficam salvas automaticamente neste navegador (localStorage).
+    Para publicar para todos, clique em <b>🚀 Publicar no GitHub</b> — na primeira vez será pedido um token do GitHub
+    (criar em <b>github.com/settings/personal-access-tokens</b>, com permissão <b>Contents: Read and write</b> no repositório
+    <b>SM-Allfluence/roteiros</b>). O token fica salvo só neste navegador.
+    <a href="#" onclick="manageToken(); return false;" style="color:var(--magenta)">🔑 trocar/remover token salvo</a><br>
+    ⚠️ Antes de publicar, a página confere se alguém publicou outra versão no meio tempo e avisa antes de sobrescrever.
+    O botão <b>⬇ Exportar HTML</b> continua disponível como backup manual.<br>
     🖼️ Imagens são sempre exibidas em <b>3:4</b> — a imagem aparece <b>completa</b>, redimensionada para caber no quadro (sem corte). · 🔗 Na coluna “Caminho do asset”, cole URL ou caminho de pasta — vira link clicável automaticamente.
   </p>
 </div>
@@ -543,18 +549,121 @@ function delRow(btn) {
 }
 
 // ---------- exportar HTML autocontido ----------
-function exportHtml() {
+function serializeDoc() {
   // o estado já vive no DOM (contenteditable + <img> base64). Só serializar.
   const clone = document.documentElement.cloneNode(true);
   clone.querySelector("#notice")?.classList.remove("show");
-  const html = "<!DOCTYPE html>\n" + clone.outerHTML;
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  return "<!DOCTYPE html>\n" + clone.outerHTML;
+}
+
+function exportHtml() {
+  const blob = new Blob([serializeDoc()], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "catalogo-assets-encceja-2026.html";
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+// ---------- publicar direto no GitHub ----------
+const GH_REPO = "SM-Allfluence/roteiros";
+const GH_FILE = "catalogo-assets-encceja-2026.html";
+const GH_BRANCH = "main";
+const TOKEN_KEY = "encceja2026-gh-token";
+const SHA_KEY = "encceja2026-base-sha";
+
+async function ghApi(path, opts = {}) {
+  const headers = { Accept: "application/vnd.github+json", ...(opts.headers || {}) };
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) headers.Authorization = "Bearer " + token;
+  return fetch("https://api.github.com/repos/" + GH_REPO + path, { cache: "no-store", ...opts, headers });
+}
+
+async function remoteSha() {
+  const r = await ghApi("/contents/" + GH_FILE + "?ref=" + GH_BRANCH);
+  if (!r.ok) throw new Error("GitHub HTTP " + r.status);
+  return (await r.json()).sha;
+}
+
+function manageToken() {
+  const cur = localStorage.getItem(TOKEN_KEY);
+  const t = prompt(
+    (cur ? "Já existe um token salvo neste navegador.\n" : "") +
+    "Cole o token do GitHub (deixe vazio para REMOVER o salvo):\n\n" +
+    "Criar em github.com/settings/personal-access-tokens\n" +
+    "Permissão: Contents → Read and write · Repositório: " + GH_REPO,
+    "",
+  );
+  if (t === null) return;
+  if (t.trim()) { localStorage.setItem(TOKEN_KEY, t.trim()); alert("Token salvo neste navegador."); }
+  else { localStorage.removeItem(TOKEN_KEY); alert("Token removido."); }
+}
+
+async function publishToGitHub(btn) {
+  if (!localStorage.getItem(TOKEN_KEY)) {
+    manageToken();
+    if (!localStorage.getItem(TOKEN_KEY)) return;
+  }
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = "Publicando…";
+  try {
+    // 1) versão atual no repo + detecção de conflito
+    const sha = await remoteSha();
+    const base = localStorage.getItem(SHA_KEY);
+    if (base && sha !== base) {
+      const ok = confirm(
+        "⚠️ ATENÇÃO: alguém publicou uma versão mais nova do catálogo depois que você abriu esta página.\n\n" +
+        "Publicar agora vai SOBRESCREVER as alterações dessa pessoa.\n\n" +
+        "Dica: cancele, abra o link público numa aba para ver o que mudou, e repita suas edições lá.\n\n" +
+        "Continuar e sobrescrever mesmo assim?",
+      );
+      if (!ok) return;
+    }
+    // 2) serializa e envia
+    const b64 = btoa(unescape(encodeURIComponent(serializeDoc())));
+    const r = await ghApi("/contents/" + GH_FILE, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: "chore: atualização do catálogo de assets (via página)",
+        content: b64,
+        sha,
+        branch: GH_BRANCH,
+      }),
+    });
+    const j = await r.json();
+    if (!r.ok) {
+      if (r.status === 401 || r.status === 403) {
+        localStorage.removeItem(TOKEN_KEY);
+        throw new Error("Token inválido ou sem permissão. Clique de novo e cole um token válido.");
+      }
+      if (r.status === 409) throw new Error("Conflito no GitHub — recarregue a página e tente de novo.");
+      throw new Error(j.message || "HTTP " + r.status);
+    }
+    localStorage.setItem(SHA_KEY, j.content.sha);
+    alert("✅ Publicado! O link público atualiza em ~1 minuto.\n\nCommit: " + j.commit.sha.slice(0, 7));
+  } catch (e) {
+    alert("❌ Falha ao publicar: " + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+}
+
+// na carga: registra a versão-base do repo p/ detectar conflito depois
+(async () => {
+  try {
+    const sha = await remoteSha();
+    const hasLocal = !!localStorage.getItem(LS_KEY);
+    const base = localStorage.getItem(SHA_KEY);
+    if (!hasLocal || !base) {
+      localStorage.setItem(SHA_KEY, sha);
+    } else if (base !== sha) {
+      const n = document.getElementById("notice");
+      n.classList.add("show");
+      n.firstElementChild.textContent =
+        "⚠️ Há uma versão mais nova publicada no GitHub — suas edições locais partem de uma versão antiga. Ao publicar, você será avisado antes de sobrescrever.";
+    }
+  } catch (e) { /* offline ou API indisponível — segue normal */ }
+})();
 </script>
 
 
